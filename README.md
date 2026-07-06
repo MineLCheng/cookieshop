@@ -1,10 +1,10 @@
-# CookieShop 蛋糕商城
+# cake_mall 蛋糕商城
 
 > 基于 **Spring + Spring MVC + MyBatis（SSM）** 的在线蛋糕商城系统，采用经典 Java Web 分层架构，使用 JSP + Bootstrap/ZUI 作为前端视图层。
 
 ## 一、项目简介
 
-CookieShop 是一个功能完整的 B2C 蛋糕电商演示项目，包含商品浏览、分类筛选、购物车、下单结算、订单管理以及管理员后台等模块。项目使用 MyBatis Generator 逆向生成了基础 CRUD 代码，业务逻辑清晰，适合作为 SSM 框架学习的练手项目。
+cake_mall 是一个功能完整的 B2C 蛋糕电商演示项目，包含商品浏览、分类筛选、购物车、下单结算、订单管理以及管理员后台等模块。项目使用 MyBatis Generator 逆向生成了基础 CRUD 代码，业务逻辑清晰，适合作为 SSM 框架学习的练手项目。
 
 ## 二、功能模块
 
