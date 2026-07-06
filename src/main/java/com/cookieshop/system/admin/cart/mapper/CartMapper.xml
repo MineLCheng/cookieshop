@@ -1,0 +1,282 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cookieshop.system.admin.cart.mapper.CartMapper">
+  <resultMap id="BaseResultMap" type="com.cookieshop.system.admin.cart.javaBean.Cart">
+    <id column="id" jdbcType="INTEGER" property="id" />
+    <result column="good_id" jdbcType="VARCHAR" property="goodId" />
+    <result column="user_name" jdbcType="VARCHAR" property="userName" />
+    <result column="intro" jdbcType="VARCHAR" property="intro" />
+    <result column="amount" jdbcType="INTEGER" property="amount" />
+    <result column="price" jdbcType="REAL" property="price" />
+    <result column="total_price" jdbcType="REAL" property="totalPrice" />
+    <result column="cover" jdbcType="VARCHAR" property="cover" />
+  </resultMap>
+  <sql id="Example_Where_Clause">
+    <where>
+      <foreach collection="oredCriteria" item="criteria" separator="or">
+        <if test="criteria.valid">
+          <trim prefix="(" prefixOverrides="and" suffix=")">
+            <foreach collection="criteria.criteria" item="criterion">
+              <choose>
+                <when test="criterion.noValue">
+                  and ${criterion.condition}
+                </when>
+                <when test="criterion.singleValue">
+                  and ${criterion.condition} #{criterion.value}
+                </when>
+                <when test="criterion.betweenValue">
+                  and ${criterion.condition} #{criterion.value} and #{criterion.secondValue}
+                </when>
+                <when test="criterion.listValue">
+                  and ${criterion.condition}
+                  <foreach close=")" collection="criterion.value" item="listItem" open="(" separator=",">
+                    #{listItem}
+                  </foreach>
+                </when>
+              </choose>
+            </foreach>
+          </trim>
+        </if>
+      </foreach>
+    </where>
+  </sql>
+  <sql id="Update_By_Example_Where_Clause">
+    <where>
+      <foreach collection="example.oredCriteria" item="criteria" separator="or">
+        <if test="criteria.valid">
+          <trim prefix="(" prefixOverrides="and" suffix=")">
+            <foreach collection="criteria.criteria" item="criterion">
+              <choose>
+                <when test="criterion.noValue">
+                  and ${criterion.condition}
+                </when>
+                <when test="criterion.singleValue">
+                  and ${criterion.condition} #{criterion.value}
+                </when>
+                <when test="criterion.betweenValue">
+                  and ${criterion.condition} #{criterion.value} and #{criterion.secondValue}
+                </when>
+                <when test="criterion.listValue">
+                  and ${criterion.condition}
+                  <foreach close=")" collection="criterion.value" item="listItem" open="(" separator=",">
+                    #{listItem}
+                  </foreach>
+                </when>
+              </choose>
+            </foreach>
+          </trim>
+        </if>
+      </foreach>
+    </where>
+  </sql>
+  <sql id="Base_Column_List">
+    id, good_id, user_name, intro, amount, price, total_price, cover
+  </sql>
+  <select id="selectByExample" parameterType="com.cookieshop.system.admin.cart.javaBean.CartExample" resultMap="BaseResultMap">
+    select
+    <if test="distinct">
+      distinct
+    </if>
+    <include refid="Base_Column_List" />
+    from cart
+    <if test="_parameter != null">
+      <include refid="Example_Where_Clause" />
+    </if>
+    <if test="orderByClause != null">
+      order by ${orderByClause}
+    </if>
+  </select>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Integer" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from cart
+    where id = #{id,jdbcType=INTEGER}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer">
+    delete from cart
+    where id = #{id,jdbcType=INTEGER}
+  </delete>
+  <delete id="deleteByExample" parameterType="com.cookieshop.system.admin.cart.javaBean.CartExample">
+    delete from cart
+    <if test="_parameter != null">
+      <include refid="Example_Where_Clause" />
+    </if>
+  </delete>
+  <insert id="insert" parameterType="com.cookieshop.system.admin.cart.javaBean.Cart">
+    insert into cart (id, good_id, user_name, 
+      intro, amount, price, 
+      total_price, cover)
+    values (#{id,jdbcType=INTEGER}, #{goodId,jdbcType=VARCHAR}, #{userName,jdbcType=VARCHAR}, 
+      #{intro,jdbcType=VARCHAR}, #{amount,jdbcType=INTEGER}, #{price,jdbcType=REAL}, 
+      #{totalPrice,jdbcType=REAL}, #{cover,jdbcType=VARCHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="com.cookieshop.system.admin.cart.javaBean.Cart">
+    insert into cart
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        id,
+      </if>
+      <if test="goodId != null">
+        good_id,
+      </if>
+      <if test="userName != null">
+        user_name,
+      </if>
+      <if test="intro != null">
+        intro,
+      </if>
+      <if test="amount != null">
+        amount,
+      </if>
+      <if test="price != null">
+        price,
+      </if>
+      <if test="totalPrice != null">
+        total_price,
+      </if>
+      <if test="cover != null">
+        cover,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=INTEGER},
+      </if>
+      <if test="goodId != null">
+        #{goodId,jdbcType=VARCHAR},
+      </if>
+      <if test="userName != null">
+        #{userName,jdbcType=VARCHAR},
+      </if>
+      <if test="intro != null">
+        #{intro,jdbcType=VARCHAR},
+      </if>
+      <if test="amount != null">
+        #{amount,jdbcType=INTEGER},
+      </if>
+      <if test="price != null">
+        #{price,jdbcType=REAL},
+      </if>
+      <if test="totalPrice != null">
+        #{totalPrice,jdbcType=REAL},
+      </if>
+      <if test="cover != null">
+        #{cover,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <select id="countByExample" parameterType="com.cookieshop.system.admin.cart.javaBean.CartExample" resultType="java.lang.Long">
+    select count(*) from cart
+    <if test="_parameter != null">
+      <include refid="Example_Where_Clause" />
+    </if>
+  </select>
+  <update id="updateByExampleSelective" parameterType="map">
+    update cart
+    <set>
+      <if test="row.id != null">
+        id = #{row.id,jdbcType=INTEGER},
+      </if>
+      <if test="row.goodId != null">
+        good_id = #{row.goodId,jdbcType=VARCHAR},
+      </if>
+      <if test="row.userName != null">
+        user_name = #{row.userName,jdbcType=VARCHAR},
+      </if>
+      <if test="row.intro != null">
+        intro = #{row.intro,jdbcType=VARCHAR},
+      </if>
+      <if test="row.amount != null">
+        amount = #{row.amount,jdbcType=INTEGER},
+      </if>
+      <if test="row.price != null">
+        price = #{row.price,jdbcType=REAL},
+      </if>
+      <if test="row.totalPrice != null">
+        total_price = #{row.totalPrice,jdbcType=REAL},
+      </if>
+      <if test="row.cover != null">
+        cover = #{row.cover,jdbcType=VARCHAR},
+      </if>
+    </set>
+    <if test="example != null">
+      <include refid="Update_By_Example_Where_Clause" />
+    </if>
+  </update>
+  <update id="updateByExample" parameterType="map">
+    update cart
+    set id = #{row.id,jdbcType=INTEGER},
+      good_id = #{row.goodId,jdbcType=VARCHAR},
+      user_name = #{row.userName,jdbcType=VARCHAR},
+      intro = #{row.intro,jdbcType=VARCHAR},
+      amount = #{row.amount,jdbcType=INTEGER},
+      price = #{row.price,jdbcType=REAL},
+      total_price = #{row.totalPrice,jdbcType=REAL},
+      cover = #{row.cover,jdbcType=VARCHAR}
+    <if test="example != null">
+      <include refid="Update_By_Example_Where_Clause" />
+    </if>
+  </update>
+  <update id="updateByPrimaryKeySelective" parameterType="com.cookieshop.system.admin.cart.javaBean.Cart">
+    update cart
+    <set>
+      <if test="goodId != null">
+        good_id = #{goodId,jdbcType=VARCHAR},
+      </if>
+      <if test="userName != null">
+        user_name = #{userName,jdbcType=VARCHAR},
+      </if>
+      <if test="intro != null">
+        intro = #{intro,jdbcType=VARCHAR},
+      </if>
+      <if test="amount != null">
+        amount = #{amount,jdbcType=INTEGER},
+      </if>
+      <if test="price != null">
+        price = #{price,jdbcType=REAL},
+      </if>
+      <if test="totalPrice != null">
+        total_price = #{totalPrice,jdbcType=REAL},
+      </if>
+      <if test="cover != null">
+        cover = #{cover,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where id = #{id,jdbcType=INTEGER}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.cookieshop.system.admin.cart.javaBean.Cart">
+    update cart
+    set good_id = #{goodId,jdbcType=VARCHAR},
+      user_name = #{userName,jdbcType=VARCHAR},
+      intro = #{intro,jdbcType=VARCHAR},
+      amount = #{amount,jdbcType=INTEGER},
+      price = #{price,jdbcType=REAL},
+      total_price = #{totalPrice,jdbcType=REAL},
+      cover = #{cover,jdbcType=VARCHAR}
+    where id = #{id,jdbcType=INTEGER}
+  </update>
+  <select id="findCartList" parameterType="java.util.Map" resultType="java.util.Map">
+  	 select c.*,`name`,g.image1 from cart c left join goods g on c.good_id = g.id
+  	 <where>
+  	 	<if test="user_name != null">
+  	 		c.user_name = #{user_name}
+  	 	</if>
+  	 </where>
+  	 
+  	 <if test="pageSize != null">
+  	 	<if test="currentPage != null">
+  	 		limit ${currentPage},${pageSize}
+  	 	</if>
+  	 </if>
+  	 
+  </select>
+  
+   <select id="getTotalPrice" parameterType="java.lang.Float" resultType="java.lang.Float">
+  	 select SUM(c.total_price) as total from cart c
+ 
+  </select>
+   <select id="countAmount" parameterType="int" resultType="int">
+  	 select SUM(c.amount) as amount from cart c
+ 
+  </select>
+</mapper>

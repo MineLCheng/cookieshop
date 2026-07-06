@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://xmlns.jcp.org/xml/ns/javaee" xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee http://xmlns.jcp.org/xml/ns/javaee/web-app_4_0.xsd" id="WebApp_ID" version="4.0">
+ <context-param>
+     <param-name>contextConfigLocation</param-name>
+     <param-value>classpath:applicationContext.xml</param-value>
+  </context-param>
+  
+  <listener>
+      <listener-class>org.springframework.web.context.ContextLoaderListener</listener-class>
+  </listener>
+  
+  <!-- 乱码过滤器一定要设置 -->
+   <filter>
+      <filter-name>characterEncodingFilter</filter-name>
+      <filter-class>org.springframework.web.filter.CharacterEncodingFilter</filter-class>
+      <init-param>
+        <param-name>encoding</param-name>
+        <param-value>utf-8</param-value>
+      </init-param>
+    </filter>
+    <!-- 过滤 -->
+  <filter-mapping>
+      <filter-name>characterEncodingFilter</filter-name>
+      <url-pattern>/*</url-pattern>
+  </filter-mapping>
+<!-- 配置SpringMVC的前端控制器，对浏览器发送的请求统一进行处理 --> 
+ <servlet>
+   <!-- servlet-name名字随便起，但两个servlet-name 必须一致-->
+    <servlet-name>mvc</servlet-name>
+    <servlet-class>org.springframework.web.servlet.DispatcherServlet</servlet-class>
+    <init-param>
+       <!-- 通过初始化参数指定SpringMVC配置文件的位置和名称 -->
+        <param-name>contextConfigLocation</param-name>
+        <param-value>classPath:spring-mvc.xml</param-value>
+    </init-param>
+    
+  <!--
+        作为框架的核心组件，在启动过程中有大量的初始化操作要做
+        而这些操作放在第一次请求时才执行会严重影响访问速度
+        因此需要通过此标签将启动控制DispatcherServlet的初始化时间提前到服务器启动时
+    -->
+    <load-on-startup>1</load-on-startup>
+  </servlet>
+  
+<!--统一路径 以xxxx.action结尾-->
+  <servlet-mapping>
+    <servlet-name>mvc</servlet-name>
+    <url-pattern>*.action</url-pattern>
+  </servlet-mapping>
+
+  <display-name>SpringMVC</display-name>
+  <welcome-file-list>
+    <welcome-file>index.html</welcome-file>
+    <welcome-file>login.jsp</welcome-file>
+    <welcome-file>index.htm</welcome-file>
+    <welcome-file>default.html</welcome-file>
+    <welcome-file>default.jsp</welcome-file>
+    <welcome-file>default.htm</welcome-file>
+  </welcome-file-list>
+</web-app>
